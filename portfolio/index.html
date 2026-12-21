@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ranee Mikaella Gutierrez • Applied ML</title><meta name=description content="Machine learning and editorial tools by Ranee Mikaella Gutierrez."><meta property="og:title" content="Ranee Mikaella Gutierrez • Applied ML"><link rel=icon href="icon.svg"><link rel=stylesheet href="../style.css"><main>
+<nav>Ranee Mikaella Gutierrez <a href="https://github.com/seavens3nt">GitHub ↗</a></nav>
+<h1>I build tools that help people decide what to check first.</h1>
+<p>Computer Science at National University Manila. My current work asks how machine learning can help a small editorial team spend its time.</p>
+<section><small>01 / Applied research</small><h2>Fifty pages to review</h2><p>Editors can’t inspect 18,010 pages. I compared a reach rule with a random forest across separate clients. The model found seven more declines in 50 reviews. The rule caught larger losses.</p><a href="../index.html">Read the study →</a></section>
+<section><small>02 / Interactive tool</small><h2>What would you prioritize?</h2><p>A single score hides a choice. I turned the holdout results into a tool that lets you change the goal and see why the recommendation changes.</p>
+<label for=goal>Use 50 reviews to find</label><select id=goal><option>More declining pages</option><option>Larger total losses</option></select><output id=out aria-live=polite></output><a href="../agent/index.html">Try your own comparison →</a></section>
+<h2>Next experiment</h2><p>Can the queue keep its advantage in a later month? I plan to track the same two outcomes and investigate which pages the model misses.</p>
+<footer>Manila · Philippines <a href="https://github.com/seavens3nt/flyrank-ml-internship">Explore the repository ↗</a></footer></main><script>
+const g=document.querySelector('select');g.onchange=()=>document.querySelector('output').textContent=g.selectedIndex?'Reach rule · 303,779 net impressions lost versus 76,209.':'Forest · 44 declines versus 37.';g.onchange()
+</script></html>

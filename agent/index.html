@@ -1,0 +1,10 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Review desk • FlyRank experiment</title><link rel=stylesheet href="../style.css"><main><nav>Editorial tools / 01 <a href="../index.html">Research</a></nav><h1>Review desk</h1>Choose a queue using two methods tested on the same pages. Everything stays in your browser.
+<section><label for=file>1. Load a local experiment summary</label><input type=file id=file accept=".json"><div id=status>No file selected</div>
+<form><label for=goal>2. Which goal matters most?</label><input id=goal placeholder="count or reach" required> <button>Compare</button></form>
+<pre aria-live=polite id=answer>Waiting for a request.</pre></section>
+<details><summary>Input format and limits</summary>Use the supplied results.json or a new paired comparison with the same review budget. Keep page IDs and raw search data out. The tool cannot verify that the cohorts match.</details></main>
+<script src=policy.js></script><script>
+let data;const el=id=>document.getElementById(id)
+el('file').onchange=async e=>{data=null;el('answer').textContent='Waiting for a request.';try{const f=e.target.files[0];if(f.size>10000)throw Error();data=JSON.parse(await f.text());el('status').textContent='Loaded '+f.name}catch{el('status').textContent='Please choose a valid JSON file under 10 KB.'}}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();el('answer').textContent=decide(el('goal').value,data)}
+</script></html>

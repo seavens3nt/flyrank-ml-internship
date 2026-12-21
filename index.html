@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Fifty pages to review | Search Intelligence</title><meta name=description content="A client-held-out comparison of two editorial review queues."><link rel=stylesheet href="style.css">
+<main><nav>Search intelligence / Study 01 <a href="portfolio/index.html">Author ↗</a></nav>
+<h1>Fifty pages to review.<br>Which losses matter?</h1>
+<small>Ranee Mikaella Gutierrez · Machine Learning · July 2026 cohort</small>
+<h2>Abstract</h2>
+<p>FlyRank editors have limited time to identify pages losing visibility. I tested whether a random forest could flag more declines than a reach rule in 50 review slots. Both methods ranked the same pages from eight held-out clients using only prior exposure and click rate. The forest found 44 declines versus 37, but the rule surfaced nearly four times as much net lost exposure. I recommend a supervised pilot that tracks both outcomes.</p>
+<h2>The editorial decision</h2>
+<p>An article dropping from 110 impressions to 109 counts as one decline. So does a page losing 97,995 impressions. If the team cares about the second case more, a higher hit rate alone can mislead.</p>
+<section><small>01 / Primary holdout · 3,477 pages</small><h2>Two ways to judge a queue</h2>
+<figure><figcaption>Declines found out of 50</figcaption>Rule · 37<div style="width:74%"></div>Forest · 44<div style="width:88%"></div></figure>
+<figure><figcaption>Net impressions lost across 50 picks</figcaption>Rule · 303,779<div style="width:100%"></div>Forest · 76,209<div style="width:25.09%"></div></figure>
+Each chart starts at zero. Net loss includes gains on false alarms. It says nothing about recoverable traffic.</section>
+<h2>Data and method</h2>
+<p>The FlyRank starter release contains 30,000 anonymized content records across 32 clients in content_refresh_anonymized.csv. Its two adjacent 30-day windows are relative. Calendar dates are unavailable. Requiring at least 100 earlier impressions left 18,010 pages. A decline means fewer impressions in the later window. The separate March warehouse audit used 15-day windows and contributes no rows to this comparison.</p>
+<p>Train on 14,533 pages and hold out eight entire clients with seed 42. The rule ranks earlier impressions with a 10% bonus below 0.5% click-through. The forest uses the same two signals, 120 trees, depth six and at least 80 observations per leaf. Exclude trend fields, overlapping 90-day metrics, identifiers and later data from training features. Break score ties by pseudonymous keys.</p>
+<h2>Validation and limits</h2>
+<p>At 50 slots the forest scored 94% on a random row split and 88% under client separation. The test populations changed. Across five client-grouped folds the mean was 92.0% versus 78.8% for the rule. The forest lost the first fold 88% to 90%. Average precision on the primary holdout was 0.776 versus 0.714. The 74.7% decline rate makes the rule’s 74% hit rate close to chance.</p>
+<p>One high-scoring page grew from 4,726 to 19,455 impressions. Another page lost 97,995 and missed the model queue. The rule was explored on the full snapshot, and the grouped folds reuse those data. Before deployment, freeze both methods and test a later month. Seasonality, new query coverage and tracking changes can all affect the outcome.</p>
+<h2>Ranked review plan</h2>
+<ol><li><b>Inspect intent.</b> The first three model picks each had more than 5,500 prior impressions and under 0.02% CTR. Compare titles and search intent before rewriting.</li><li><b>Check measurement.</b> For no-click pages, confirm index status and instrumentation. Defer edits when coverage is uncertain.</li><li><b>Audit high exposure.</b> Compare the reach queue for expensive misses. Require editorial sign-off and follow up after 30 days.</li></ol>
+<p>Fifty checks at 12 minutes each cost ten reviewer-hours before editing. Track hit rate, net loss and client concentration. Revisit the model after two consecutive losses against the rule.</p>
+<h2>Reproduce the comparison</h2>
+<p>Run the <a href="work/notebooks/capstone.ipynb" download>capstone notebook</a> with the <a href="https://github.com/seavens3nt/flyrank-ml-internship">starter repository</a>. See the <a href="work/notebooks/w06_validation_audit.ipynb" download>audit</a> and <a href="work/notebooks/w07_action_playbook.ipynb" download>playbook</a>. Load <a href="agent/results.json" download>the results file</a> in the <a href="agent/index.html">review desk</a> to compare priorities.</p>
+<footer><a href="https://flyrank.ai">Built on the FlyRank ML Internship dataset</a> AI-assisted analysis and writing</footer></main></html>
